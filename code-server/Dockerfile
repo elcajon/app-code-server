@@ -13,7 +13,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG BUILD_ARCH=amd64
 ARG CODE_SERVER_VERSION="v4.150.0"
 ARG HA_CLI_VERSION="6.1.1"
-ARG TAILSCALE_VERSION="v1.106.5"
+ARG TAILSCALE_VERSION="v1.106.6"
 ARG YQ_VERSION="v4.55.1"
 
 # Tooling needed to download and unpack, never part of the final image
