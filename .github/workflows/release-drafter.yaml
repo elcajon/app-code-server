@@ -13,4 +13,4 @@ on:
 
 jobs:
   workflows:
-    uses: homeassistant-apps/workflows/.github/workflows/release-drafter.yaml@d143c6df1da11163007785f9447f793368f80565 # main
+    uses: homeassistant-apps/workflows/.github/workflows/release-drafter.yaml@119a8f3662edb99963a4df90f21c444f99066a59 # main
