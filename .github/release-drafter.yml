@@ -1,34 +1,60 @@
 ---
 name-template: "v$RESOLVED_VERSION"
 tag-template: "v$RESOLVED_VERSION"
-change-template: "- $TITLE @$AUTHOR ([#$NUMBER]($URL))"
+pr-template: "- $CHANGE_TITLE @$CHANGE_AUTHOR ([#$PR_NUMBER]($PR_URL))"
 sort-direction: ascending
+filter-by-range: "<1000.0.0"
 
 categories:
   - title: "🚨 Breaking changes"
-    labels:
-      - "breaking-change"
+    when:
+      labels:
+        - "breaking-change"
   - title: "✨ New features"
-    labels:
-      - "new-feature"
+    when:
+      labels:
+        - "new-feature"
   - title: "🐛 Bug fixes"
-    labels:
-      - "bugfix"
+    when:
+      labels:
+        - "bugfix"
   - title: "🚀 Enhancements"
-    labels:
-      - "enhancement"
-      - "refactor"
-      - "performance"
+    when:
+      labels:
+        - "enhancement"
+        - "refactor"
+        - "performance"
   - title: "🧰 Maintenance"
-    labels:
-      - "maintenance"
-      - "ci"
+    when:
+      labels:
+        - "maintenance"
+        - "ci"
   - title: "📚 Documentation"
-    labels:
-      - "documentation"
+    when:
+      labels:
+        - "documentation"
+  - title: "🌎 Translations"
+    when:
+      labels:
+        - "translations"
   - title: "⬆️ Dependency updates"
-    labels:
-      - "dependencies"
+    when:
+      labels:
+        - "dependencies"
+  - type: "version-resolver"
+    semver-increment: "major"
+    when:
+      labels:
+        - "major"
+        - "breaking-change"
+  - type: "version-resolver"
+    semver-increment: "minor"
+    when:
+      labels:
+        - "minor"
+        - "new-feature"
+  - type: "version-resolver"
+    semver-increment: "patch"
 
 template: |
   $CHANGES
