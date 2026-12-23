@@ -106,7 +106,7 @@ RUN \
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
-# Confiure locale
+# Configure locale
 ENV \
     LANG=en_US.UTF-8 \
     LANGUAGE=en_US:en \
@@ -154,7 +154,6 @@ RUN \
         zsh=5.9-8+b25 \
         less=668-1 \
         nano=8.4-1+deb13u1 \
-        apt-transport-https=3.0.4 \
         gnupg="${gnupg_version}" \
         cron=3.0pl1-197 \
         lsb-release=12.1-1 \
@@ -177,7 +176,7 @@ RUN \
         --install /usr/bin/python python /usr/bin/python3 10 \
     && pip3 install --no-cache-dir --no-compile -r /tmp/requirements.txt \
     \
-    && curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg &> /dev/null \
+    && curl -fsSL https://download.docker.com/linux/debian/gpg | gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg &> /dev/null \
     && echo \
     "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian \
     $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list \
@@ -253,7 +252,7 @@ LABEL \
     io.hass.name="${BUILD_NAME}" \
     io.hass.description="${BUILD_DESCRIPTION}" \
     io.hass.arch="${BUILD_ARCH}" \
-    io.hass.type="addon" \
+    io.hass.type="app" \
     io.hass.version=${BUILD_VERSION} \
     maintainer="Elcajon" \
     org.opencontainers.image.title="${BUILD_NAME}" \
@@ -261,7 +260,7 @@ LABEL \
     org.opencontainers.image.vendor="Home Assistant App" \
     org.opencontainers.image.authors="Elcajon" \
     org.opencontainers.image.licenses="MIT" \
-    org.opencontainers.image.url="https://github.com/elcajon-dev/repository-stable" \
+    org.opencontainers.image.url="https://github.com/elcajon/repository-edge" \
     org.opencontainers.image.source="https://github.com/${BUILD_REPOSITORY}" \
     org.opencontainers.image.documentation="https://github.com/${BUILD_REPOSITORY}/blob/main/README.md" \
     org.opencontainers.image.created=${BUILD_DATE} \

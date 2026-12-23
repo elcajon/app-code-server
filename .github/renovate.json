@@ -12,11 +12,10 @@
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["//Dockerfile$/", "//build.yaml$/"],
+      "managerFilePatterns": ["//Dockerfile$/"],
       "matchStringsStrategy": "any",
       "matchStrings": [
-        "ARG BUILD_FROM=(?<depName>.*?):(?<currentValue>.*?)\\s+",
-        "(aarch64|amd64|armhf|armv7|i386):\\s[\"']?(?<depName>.*?):(?<currentValue>.*?)[\"']?\\s"
+        "ARG BUILD_FROM=(?<depName>.*?):(?<currentValue>.*?)\\s+"
       ],
       "datasourceTemplate": "docker"
     },
@@ -188,20 +187,6 @@
       ],
       "datasourceTemplate": "github-tags",
       "depNameTemplate": "microsoft/vscode-pull-request-github"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/code-server/code-server.extensions$/"],
-      "matchStrings": ["ms-python\\.python#(?:v)?(?<currentValue>.+?)\\s"],
-      "datasourceTemplate": "github-tags",
-      "depNameTemplate": "microsoft/vscode-python"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/code-server/code-server.extensions$/"],
-      "matchStrings": ["ms-python\\.debugpy#(?:v)?(?<currentValue>.+?)\\s"],
-      "datasourceTemplate": "github-tags",
-      "depNameTemplate": "microsoft/vscode-python-debugger"
     }
   ],
   "packageRules": [
