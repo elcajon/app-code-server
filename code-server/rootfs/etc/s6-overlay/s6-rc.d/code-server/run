@@ -1,6 +1,6 @@
 #!/command/with-contenv bashio
 # ==============================================================================
-# Home Assistant Community App: Code Server
+# Home Assistant App: Code Server
 # Runs the code server
 # ==============================================================================
 declare -a options
@@ -14,7 +14,7 @@ options+=(--host 0.0.0.0)
 options+=(--disable-telemetry)
 options+=(--disable-update-check)
 
-# Set log level if exists 
+# Set log level if exists
 if bashio::config.exists log_level; then
     log_level=$(bashio::string.lower "$(bashio::config log_level)")
     case "${log_level}" in
@@ -48,7 +48,7 @@ if bashio::config.exists log_level; then
         *)
             bashio::exit.nok "Unknown log_level: ${log_level}"
     esac
-    options+=(--log $log_level)
+    options+=(--log "${log_level}")
 fi
 
 

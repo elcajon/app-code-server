@@ -102,8 +102,6 @@
   "terminal.integrated.copyOnSelection": true,
   "terminal.integrated.defaultProfile.linux": "zsh",
   "update.mode": "none",
-  "vsicons.dontShowNewVersionMessage": true,
-  "vsicons.projectDetection.disableDetect": true,
   "workbench.iconTheme": "material-icon-theme",
   "yaml.format.enable": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
@@ -137,12 +135,6 @@
   ],
   "git.autoStash": true,
   "git.mergeEditor": true,
-  "github.copilot.enable": {
-    "*": true,
-    "plaintext": true,
-    "markdown": false,
-    "scminput": false
-  },
   "githubPullRequests.fileListLayout": "tree",
   "githubPullRequests.pullBranch": "never",
   "diffEditor.hideUnchangedRegions.enabled": true
