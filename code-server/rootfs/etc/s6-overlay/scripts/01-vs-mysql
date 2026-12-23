@@ -3,12 +3,18 @@
 # Home Assistant App: Code Server
 # Pre-configures the MySQL client, if the service is available
 # ==============================================================================
+declare available
 declare host
 declare password
 declare port
 declare username
 
-if bashio::services.available "mysql"; then
+# Read the service list instead of using bashio::services.available, which
+# logs an error ("Service not enabled") when no app provides the service.
+available=$(bashio::api.supervisor GET /services false \
+  '.services[] | select(.slug == "mysql") | .available')
+
+if bashio::var.true "${available}"; then
   host=$(bashio::services "mysql" "host")
   password=$(bashio::services "mysql" "password")
   port=$(bashio::services "mysql" "port")
