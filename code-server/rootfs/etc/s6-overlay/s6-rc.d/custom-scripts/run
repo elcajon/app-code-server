@@ -10,10 +10,14 @@ if bashio::debug ; then
     bashio::exit.ok
 fi
 
-# Check for needed directories and copy templates if necessary
-if ! bashio::fs.directory_exists "/config/custom-services/custom-services" ; then
-    mkdir -p /config/custom-services/custom-services
-    cp -rf /etc/s6-overlay/s6-rc.d/user2/* /config/custom-services/custom-services/
+# Make sure the custom-services bundle exists, so s6-rc-compile does not fail
+# on a fresh install. This also repairs bundles created by earlier versions,
+# which were left without a type file.
+readonly CUSTOM_BUNDLE=/config/custom-services/custom-services
+mkdir -p "${CUSTOM_BUNDLE}/contents.d" \
+    || bashio::exit.nok 'Failed to create the custom-services bundle'
+if ! bashio::fs.file_exists "${CUSTOM_BUNDLE}/type"; then
+    echo "bundle" > "${CUSTOM_BUNDLE}/type"
 fi
 
 # Timestamp for dynamic s6 db creation

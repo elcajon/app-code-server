@@ -119,7 +119,7 @@ To go back to the defaults, open a terminal in VS Code and run
 
 [open-vsx]: https://open-vsx.org
 [hassio-addons]: https://github.com/hassio-addons/app-vscode
-[ha-addons]: https://github.com/elcajon/ha-repository-edge
+[ha-addons]: https://github.com/elcajon/repository-edge
 [my-ha-badge]: https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg
-[my-ha-url]: https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Felcajon%2Fha-repository-edge
+[my-ha-url]: https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Felcajon%2Frepository-edge
 [s6-rc]: https://skarnet.org/software/s6-rc/overview.html
