@@ -9,6 +9,14 @@
   "labels": ["dependencies", "no-stale"],
   "commitMessagePrefix": "⬆️",
   "commitMessageTopic": "{{depName}}",
+  "customDatasources": {
+    "open-vsx": {
+      "defaultRegistryUrlTemplate": "https://open-vsx.org/api/{{packageName}}",
+      "transformTemplates": [
+        "{\"releases\": [$keys(allVersions)[$ != \"latest\"].{\"version\": $}]}"
+      ]
+    }
+  },
   "customManagers": [
     {
       "customType": "regex",
@@ -129,6 +137,14 @@
     {
       "customType": "regex",
       "managerFilePatterns": ["/code-server/code-server.extensions$/"],
+      "matchStrings": ["oderwat\\.indent-rainbow#(?<currentValue>.+)\\s"],
+      "datasourceTemplate": "custom.open-vsx",
+      "depNameTemplate": "oderwat/indent-rainbow",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/code-server/code-server.extensions$/"],
       "matchStrings": ["usernamehw\\.errorlens#(?<currentValue>.+)\\s"],
       "datasourceTemplate": "github-tags",
       "depNameTemplate": "usernamehw/vscode-error-lens"
@@ -227,6 +243,11 @@
       "matchDatasources": ["github-releases"],
       "matchFileNames": ["**/code-server/code-server.extensions"],
       "extractVersion": "^v?(?<version>.*)$"
+    },
+    {
+      "matchDatasources": ["custom.open-vsx"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
     },
     {
       "matchDatasources": ["github-tags"],
