@@ -14,6 +14,18 @@
 [code-server][code-server] (VS Code in the browser) inside the Home Assistant
 frontend, extended for system administration.
 
+## ⚠️ No longer maintained
+
+This app is no longer developed and gets no more updates. Use the community app
+[Studio Code Server][hassio-addons] instead.
+
+It offers most of what this app adds through its `packages` and `init_commands`
+options. Docker access is not available there; the
+[Advanced SSH & Web Terminal][app-ssh] app provides it.
+
+Settings, extensions and logins are not moved automatically. Back them up
+before you uninstall this app.
+
 ## About
 
 This app is based on the community app
@@ -38,15 +50,9 @@ Docker. Used carelessly, it can break your entire system.
 
 [:books: Read the full app documentation][docs]
 
-## Installation
-
-Add [this add-on repository][ha-addons] to Home Assistant or click the button
-below.
-
-[![Add Repository to HA][my-ha-badge]][my-ha-url]
-
 [aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
+[app-ssh]: https://github.com/hassio-addons/app-ssh
 [code-server]: https://github.com/coder/code-server
 [commits-shield]: https://img.shields.io/github/commit-activity/y/elcajon/app-code-server.svg
 [commits]: https://github.com/elcajon/app-code-server/commits/main
@@ -54,11 +60,8 @@ below.
 [github-actions-shield]: https://github.com/elcajon/app-code-server/workflows/CI/badge.svg
 [github-actions]: https://github.com/elcajon/app-code-server/actions
 [license-shield]: https://img.shields.io/github/license/elcajon/app-code-server.svg
-[maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
+[maintenance-shield]: https://img.shields.io/maintenance/no/2026.svg
 [releases-shield]: https://img.shields.io/github/release/elcajon/app-code-server.svg
 [releases]: https://github.com/elcajon/app-code-server/releases
-[project-stage-shield]: https://img.shields.io/badge/project%20stage-production%20ready-brightgreen.svg
+[project-stage-shield]: https://img.shields.io/badge/project%20stage-deprecated-red.svg
 [hassio-addons]: https://github.com/hassio-addons/app-vscode
-[my-ha-badge]: https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg
-[my-ha-url]: https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Felcajon%2Frepository-edge
-[ha-addons]: https://github.com/elcajon/repository-edge
