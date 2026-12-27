@@ -210,6 +210,8 @@ RUN \
     \
     && touch /var/log/lastlog \
     \
+    && rm -f /etc/ssh/ssh_host_*_key /etc/ssh/ssh_host_*_key.pub \
+    \
     && rm -fr \
         /etc/cron.d/* \
         /etc/cron.daily/*

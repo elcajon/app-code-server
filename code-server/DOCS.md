@@ -21,7 +21,8 @@ Added:
 - Tailscale, 1Password CLI (`op`), git-crypt, yq, PHP, ShellCheck, htop,
   nano, netcat, yamllint and ESPHome
 - An OpenSSH server, installed but not started. Start it from a
-  [custom service](#custom-services) if you want it.
+  [custom service](#custom-services) if you want it. The image ships no host
+  keys, so run `ssh-keygen -A` before starting `sshd`.
 - Extensions: Container Tools, GitHub Pull Requests, Ruff, markdownlint,
   Material Icon Theme and GitHub Theme
 
