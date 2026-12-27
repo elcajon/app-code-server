@@ -31,6 +31,7 @@ s6-rc-compile -b \
     "/run/s6/db-${stamp}" \
     \
     /etc/s6-overlay/s6-rc.d \
+    /etc/s6-overlay/user-bundles.d \
     /package/admin/s6-overlay/etc/s6-rc/sources \
     /config/custom-services
 
